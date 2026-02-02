@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        .input-group {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            font-size: 18px;
+            width: 200px;
+            border: 1px solid #ccc;
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 5px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        button:hover {
+            background-color: #e0e0e0;
+        }
+        .result {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Calculator</h1>
+
+<form action="/caculate" method="post">
+    <div class="input-group">
+        <input type="number" name="num1" th:value="${num1}" placeholder="Number 1" step="any" required>
+        <input type="number" name="num2" th:value="${num2}" placeholder="Number 2" step="any" required>
+    </div>
+
+    <div class="btn-group">
+        <button type="submit" name="symbol" value="+">Addition(+)</button>
+        <button type="submit" name="symbol" value="-">Subtraction(-)</button>
+        <button type="submit" name="symbol" value="x">Multiplication(X)</button>
+        <button type="submit" name="symbol" value="/">Division(/)</button>
+    </div>
+</form>
+
+<div class="result" th:if="${result != null}">
+    Result: <span th:text="${result}"></span>
+</div>
+
+</body>
+</html>
